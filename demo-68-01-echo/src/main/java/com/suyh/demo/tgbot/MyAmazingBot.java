@@ -1,5 +1,6 @@
 package com.suyh.demo.tgbot;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.client.okhttp.OkHttpTelegramClient;
 import org.telegram.telegrambots.longpolling.interfaces.LongPollingUpdateConsumer;
@@ -15,6 +16,7 @@ import org.telegram.telegrambots.meta.generics.TelegramClient;
  * @since 2025-12-15
  */
 @Component
+@Slf4j
 public class MyAmazingBot implements SpringLongPollingBot, LongPollingSingleThreadUpdateConsumer {
     private final TelegramClient telegramClient;
 
@@ -40,7 +42,7 @@ public class MyAmazingBot implements SpringLongPollingBot, LongPollingSingleThre
             String message_text = update.getMessage().getText();
             long chat_id = update.getMessage().getChatId();
 
-
+            log.info("message_text: {}, chat_id: {}", message_text, chat_id);
 
             SendMessage message = SendMessage // Create a message object
                     .builder()

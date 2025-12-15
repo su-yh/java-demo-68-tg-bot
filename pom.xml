@@ -16,7 +16,7 @@
     </properties>
 
     <modules>
-        <module>demo-68-01</module>
+        <module>demo-68-01-echo</module>
     </modules>
 
 </project>
